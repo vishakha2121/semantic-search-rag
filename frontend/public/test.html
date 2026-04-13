@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Semantic Search Test</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        input, button { padding: 8px; margin: 5px; }
+        .result { border: 1px solid #ccc; margin: 10px 0; padding: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Semantic Search Test</h1>
+    <input type="text" id="query" placeholder="Ask anything..." value="machine learning">
+    <button onclick="search()">Search</button>
+    <div id="results"></div>
+
+    <script>
+        async function search() {
+            const query = document.getElementById('query').value;
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = 'Searching...';
+            
+            try {
+                const response = await fetch('http://localhost:8000/api/v1/search/semantic', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query: query, top_k: 5 })
+                });
+                const data = await response.json();
+                console.log('API Response:', data);
+                
+                if (data.results && data.results.length > 0) {
+                    resultsDiv.innerHTML = data.results.map(r => `
+                        <div class="result">
+                            <h3>${r.title}</h3>
+                            <p>${r.content}</p>
+                            <small>Relevance: ${(r.similarity_score * 100).toFixed(1)}% | Category: ${r.category}</small>
+                        </div>
+                    `).join('');
+                } else {
+                    resultsDiv.innerHTML = 'No results found.';
+                }
+            } catch (err) {
+                console.error(err);
+                resultsDiv.innerHTML = 'Error: ' + err.message;
+            }
+        }
+    </script>
+</body>
+</html>

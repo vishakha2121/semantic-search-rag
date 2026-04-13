@@ -1,0 +1,69 @@
+{
+  "test_queries": [
+    {
+      "id": 1,
+      "query": "What is machine learning and how does it work?",
+      "relevant_categories": ["technology"],
+      "expected_keywords": ["algorithm", "data", "training", "model"]
+    },
+    {
+      "id": 2,
+      "query": "Latest advancements in artificial intelligence",
+      "relevant_categories": ["technology", "science"],
+      "expected_keywords": ["neural", "deep learning", "GPT", "transformer"]
+    },
+    {
+      "id": 3,
+      "query": "How to improve business strategy with data analytics",
+      "relevant_categories": ["business"],
+      "expected_keywords": ["analytics", "insights", "decision", "metrics"]
+    },
+    {
+      "id": 4,
+      "query": "Climate change solutions and renewable energy",
+      "relevant_categories": ["science", "health"],
+      "expected_keywords": ["solar", "wind", "carbon", "sustainable"]
+    },
+    {
+      "id": 5,
+      "query": "Healthcare technology innovations",
+      "relevant_categories": ["health", "technology"],
+      "expected_keywords": ["telemedicine", "AI diagnosis", "electronic health"]
+    },
+    {
+      "id": 6,
+      "query": "Educational technology tools for students",
+      "relevant_categories": ["education"],
+      "expected_keywords": ["e-learning", "adaptive", "personalized", "platform"]
+    },
+    {
+      "id": 7,
+      "query": "Neural networks and deep learning architectures",
+      "relevant_categories": ["technology"],
+      "expected_keywords": ["CNN", "RNN", "transformer", "backpropagation"]
+    },
+    {
+      "id": 8,
+      "query": "Quantum computing applications in cryptography",
+      "relevant_categories": ["science", "technology"],
+      "expected_keywords": ["quantum", "encryption", "qubit", "Shor"]
+    },
+    {
+      "id": 9,
+      "query": "Marketing strategies using AI",
+      "relevant_categories": ["business"],
+      "expected_keywords": ["personalization", "recommendation", "segmentation"]
+    },
+    {
+      "id": 10,
+      "query": "Future of work and remote collaboration",
+      "relevant_categories": ["business", "technology"],
+      "expected_keywords": ["remote", "collaboration", "digital", "tools"]
+    }
+  ],
+  "evaluation_params": {
+    "k_values": [1, 3, 5, 10],
+    "metrics": ["precision", "recall", "f1", "map", "ndcg"],
+    "num_evaluation_runs": 3
+  }
+}
